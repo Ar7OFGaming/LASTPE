@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест отображения роли</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Тест отображения роли</h1>
+        
+        <!-- Selected Role Section -->
+        <div class="card mb-4" id="selectedRoleSection" style="display: none;">
+            <div class="card-header">
+                <h5><i class="fas fa-star me-2"></i>Выбранная роль</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h6 id="selectedRoleTitle">Не выбрана</h6>
+                        <p class="text-muted" id="selectedRoleDescription">Выберите роль из списка</p>
+                        <span class="badge bg-primary" id="selectedRoleType">ROLE</span>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <button class="btn btn-outline-primary btn-sm" onclick="testSelectRole()">
+                            <i class="fas fa-edit me-1"></i>Изменить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Career Goals Section -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5><i class="fas fa-target me-2"></i>Карьерные цели</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Желаемая позиция</h6>
+                        <p class="text-muted" id="desiredPosition">Не указано</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Необходимые навыки</h6>
+                        <p class="text-muted" id="desiredSkills">Не указано</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Buttons -->
+        <div class="card">
+            <div class="card-header">
+                <h5>Тестовые кнопки</h5>
+            </div>
+            <div class="card-body">
+                <button class="btn btn-primary me-2" onclick="testLoadProfile()">Загрузить профиль</button>
+                <button class="btn btn-success me-2" onclick="testSelectRole()">Выбрать роль</button>
+                <button class="btn btn-info" onclick="testDisplayRole()">Показать роль</button>
+            </div>
+        </div>
+
+        <!-- Debug Info -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5>Отладочная информация</h5>
+            </div>
+            <div class="card-body">
+                <pre id="debugInfo">Нажмите кнопки для тестирования...</pre>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock ProfilePanel class
+        class ProfilePanel {
+            constructor() {
+                this.currentProfile = null;
+            }
+
+            displaySelectedRole() {
+                console.log('🔍 displaySelectedRole вызвана');
+                console.log('🔍 currentProfile:', this.currentProfile);
+                console.log('🔍 selectedRole:', this.currentProfile?.selectedRole);
+                
+                const selectedRoleSection = document.getElementById('selectedRoleSection');
+                const selectedRoleTitle = document.getElementById('selectedRoleTitle');
+                const selectedRoleDescription = document.getElementById('selectedRoleDescription');
+                const selectedRoleType = document.getElementById('selectedRoleType');
+
+                console.log('🔍 selectedRoleSection element:', selectedRoleSection);
+
+                if (this.currentProfile && this.currentProfile.selectedRole) {
+                    console.log('✅ Показываем секцию с выбранной ролью:', this.currentProfile.selectedRole.title);
+                    // Показываем секцию с выбранной ролью
+                    selectedRoleSection.style.display = 'block';
+                    selectedRoleTitle.textContent = this.currentProfile.selectedRole.title;
+                    selectedRoleDescription.textContent = this.currentProfile.selectedRole.description || 'Описание не указано';
+                    selectedRoleType.textContent = this.currentProfile.selectedRole.roleType || 'ROLE';
+                } else {
+                    console.log('⚠️ Роль не выбрана, скрываем секцию');
+                    // Скрываем секцию, если роль не выбрана
+                    selectedRoleSection.style.display = 'none';
+                }
+            }
+        }
+
+        // Create global instance
+        window.profilePanel = new ProfilePanel();
+
+        // Test functions
+        async function testLoadProfile() {
+            try {
+                const response = await fetch('/api/profiles/search?email=test@example.com');
+                const profile = await response.json();
+                
+                window.profilePanel.currentProfile = profile;
+                
+                document.getElementById('debugInfo').textContent = JSON.stringify(profile, null, 2);
+                
+                // Update career goals
+                if (profile.selectedRole) {
+                    document.getElementById('desiredPosition').textContent = profile.selectedRole.title;
+                }
+                
+                // Display role
+                window.profilePanel.displaySelectedRole();
+                
+                console.log('✅ Профиль загружен:', profile);
+            } catch (error) {
+                console.error('❌ Ошибка загрузки профиля:', error);
+                document.getElementById('debugInfo').textContent = 'Ошибка: ' + error.message;
+            }
+        }
+
+        function testSelectRole() {
+            // Simulate role selection
+            const mockRole = {
+                id: 'test-role-id',
+                title: 'Frontend Developer',
+                description: 'Разработка пользовательского интерфейса',
+                roleType: 'ROLE'
+            };
+
+            if (window.profilePanel.currentProfile) {
+                window.profilePanel.currentProfile.selectedRole = mockRole;
+                window.profilePanel.displaySelectedRole();
+                
+                // Update career goals
+                document.getElementById('desiredPosition').textContent = mockRole.title;
+                
+                console.log('✅ Роль выбрана:', mockRole);
+            } else {
+                console.log('❌ Профиль не загружен');
+            }
+        }
+
+        function testDisplayRole() {
+            window.profilePanel.displaySelectedRole();
+        }
+
+        // Auto-load profile on page load
+        window.addEventListener('load', () => {
+            console.log('🚀 Страница загружена, загружаем профиль...');
+            testLoadProfile();
+        });
+    </script>
+</body>
+</html>

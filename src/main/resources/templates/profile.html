@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evalyze - Мой профиль</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="/css/evalyze.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar-evalyze">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <a href="/" class="navbar-brand-evalyze">Evalyze</a>
+                
+                <div class="d-none d-lg-flex align-items-center gap-4">
+                    <a href="/" class="nav-link-evalyze">Главная</a>
+                    <a href="/company" class="nav-link-evalyze">Для компаний</a>
+                    <a href="/profile" class="nav-link-evalyze active">Для сотрудников</a>
+                </div>
+                
+                    <div class="d-flex gap-3" id="authButtons">
+                        <button class="btn btn-outline-evalyze" onclick="showLoginModal()">Войти</button>
+                        <button class="btn btn-primary-evalyze" onclick="showRegisterModal()">Начать</button>
+                    </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-evalyze" style="min-height: 60vh;">
+        <div class="particles-bg" id="particles"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 hero-content">
+                    <h1 class="hero-title loading">
+                        Ваш <span class="highlight">AI-профиль</span>
+                    </h1>
+                    <p class="hero-subtitle loading">
+                        Получите персонализированные рекомендации по развитию карьеры, 
+                        основанные на данных, предоставленных вашей компанией
+                    </p>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block">
+                    <div class="floating">
+                        <div class="hero-visual">
+                            <div class="visual-circle circle-1"></div>
+                            <div class="visual-circle circle-2"></div>
+                            <div class="visual-circle circle-3"></div>
+                            <div class="visual-center">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Content Section -->
+    <section id="profileContent" class="features-section">
+        <div class="container">
+            
+            <!-- Компактный интерфейс с вкладками -->
+            <div class="row justify-content-center">
+                <div class="col-12 col-xl-10">
+                    <div class="feature-card">
+                        <!-- Заголовок профиля -->
+                        <div class="text-center mb-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h4 id="profileName">Загрузка...</h4>
+                            <p class="text-muted" id="profileEmail">Загрузка...</p>
+                            <span class="badge" id="verificationBadge">Загрузка...</span>
+                        </div>
+
+                        <!-- Навигация по вкладкам -->
+                        <ul class="nav nav-tabs nav-fill mb-4" id="profileTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview" type="button" role="tab">
+                                    <i class="fas fa-chart-line me-2"></i>Обзор
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="career-tab" data-bs-toggle="tab" data-bs-target="#career" type="button" role="tab">
+                                    <i class="fas fa-briefcase me-2"></i>Карьера
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="files-tab" data-bs-toggle="tab" data-bs-target="#files" type="button" role="tab">
+                                    <i class="fas fa-upload me-2"></i>Файлы
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="ai-profile-tab" data-bs-toggle="tab" data-bs-target="#ai-profile" type="button" role="tab">
+                                    <i class="fas fa-robot me-2"></i>AI-профиль
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Содержимое вкладок -->
+                        <div class="tab-content" id="profileTabsContent">
+                            <!-- Вкладка 1: Обзор -->
+                            <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                                <div class="row g-3">
+                                    <!-- Быстрые действия -->
+                                    <div class="col-12">
+                                        <h6 class="mb-3"><i class="fas fa-bolt me-2"></i>Быстрые действия</h6>
+                                        <div class="d-grid gap-2 d-md-flex">
+                                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#employeeUploadModal">
+                                                <i class="fas fa-upload me-2"></i>Загрузить файлы
+                                            </button>
+                                            <button class="btn btn-info" onclick="showJobRolesModal()">
+                                                <i class="fas fa-briefcase me-2"></i>Выбрать роль
+                                            </button>
+                                            <button class="btn btn-success" id="buildProfileBtn" onclick="buildAIProfile()">
+                                                <i class="fas fa-robot me-2"></i>Создать AI-профиль
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Текущая позиция -->
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title"><i class="fas fa-briefcase me-2"></i>Текущая позиция</h6>
+                                                <p class="card-text">
+                                                    <strong>Должность:</strong><br>
+                                                    <span id="currentPosition">Не указано</span>
+                                                </p>
+                                                <p class="card-text">
+                                                    <strong>Навыки:</strong><br>
+                                                    <span id="currentSkills">Не указано</span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Выбранная роль -->
+                                    <div class="col-md-6">
+                                        <div class="card h-100" id="selectedRoleCard" style="display: none;">
+                                            <div class="card-body">
+                                                <h6 class="card-title"><i class="fas fa-star me-2"></i>Выбранная роль</h6>
+                                                <p class="card-text">
+                                                    <strong id="selectedRoleTitle">Не выбрана</strong><br>
+                                                    <small class="text-muted" id="selectedRoleDescription">Выберите роль из списка</small>
+                                                </p>
+                                                <div class="mt-2">
+                                                    <button class="btn btn-outline-primary btn-sm" onclick="showJobRolesModal()">
+                                                        <i class="fas fa-edit me-1"></i>Изменить
+                                                    </button>
+                                                    <button class="btn btn-success btn-sm" onclick="buildRoadmap()" id="roadmapBtn" style="display: none;">
+                                                        <i class="fas fa-route me-1"></i>Роад-мапа
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Вкладка 2: Карьера -->
+                            <div class="tab-pane fade" id="career" role="tabpanel">
+                                <div class="row g-3">
+                                    <!-- Текущая позиция -->
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title"><i class="fas fa-briefcase me-2"></i>Текущая позиция</h6>
+                                                <p class="card-text">
+                                                    <strong>Должность:</strong><br>
+                                                    <span id="currentPositionCareer">Не указано</span>
+                                                </p>
+                                                <p class="card-text">
+                                                    <strong>Навыки:</strong><br>
+                                                    <span id="currentSkillsCareer">Не указано</span>
+                                                </p>
+                                                <p class="card-text">
+                                                    <strong>Обязанности:</strong><br>
+                                                    <span id="currentResponsibilities">Не указано</span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Карьерные цели -->
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title"><i class="fas fa-target me-2"></i>Карьерные цели</h6>
+                                                <p class="card-text">
+                                                    <strong>Желаемая позиция:</strong><br>
+                                                    <span id="desiredPosition">Не указано</span>
+                                                </p>
+                                                <p class="card-text">
+                                                    <strong>Необходимые навыки:</strong><br>
+                                                    <span id="desiredSkills">Не указано</span>
+                                                </p>
+                                                <p class="card-text">
+                                                    <strong>Цели:</strong><br>
+                                                    <span id="careerGoals">Не указано</span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Кнопка роад-мапы -->
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-body text-center">
+                                                <h6 class="card-title"><i class="fas fa-route me-2"></i>Построение роад-мапы курсов</h6>
+                                                <p class="card-text text-muted">Создайте персонализированную роад-мапу развития на основе выбранной роли</p>
+                                                <button class="btn btn-success btn-lg" onclick="buildRoadmap()" id="roadmapBtnCareer" style="display: inline-block !important; cursor: pointer !important; opacity: 1 !important;">
+                                                    <i class="fas fa-route me-2"></i>Построить роад-мапу курсов
+                                                </button>
+                                                <div id="roadmapCareerMessage" class="mt-2" style="display: none;">
+                                                    <small class="text-muted">Сначала выберите роль в разделе "Обзор"</small>
+                                                </div>
+                                                <div id="roadmapResult" class="mt-4" style="display: none;">
+                                                    <div id="roadmapOutput"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Вкладка 3: Файлы -->
+                            <div class="tab-pane fade" id="files" role="tabpanel">
+                                <div class="row g-3">
+                                    <!-- Быстрая загрузка -->
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h6 class="card-title"><i class="fas fa-bolt me-2"></i>Быстрая загрузка и анализ</h6>
+                                                <div class="mb-3">
+                                                    <label for="quickFileInput" class="form-label">Выберите файлы</label>
+                                                    <input type="file" class="form-control" id="quickFileInput" multiple accept="image/*,application/pdf,text/*,.doc,.docx">
+                                                    <div class="form-text">Резюме, портфолио, сертификаты, проекты</div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="quickFileDescription" class="form-label">Описание (необязательно)</label>
+                                                    <textarea class="form-control" id="quickFileDescription" rows="2" placeholder="Краткое описание ваших файлов"></textarea>
+                                                </div>
+                                                <button class="btn btn-success" onclick="quickUploadAndAnalyze()">
+                                                    <i class="fas fa-bolt me-2"></i>Загрузить и проанализировать
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Загруженные файлы -->
+                                    <div class="col-12">
+                                        <div class="card" id="uploadedFilesCard" style="display: none;">
+                                            <div class="card-body">
+                                                <h6 class="card-title"><i class="fas fa-folder me-2"></i>Загруженные файлы</h6>
+                                                <div id="uploadedFilesList">
+                                                    <!-- Files will be loaded here -->
+                                                </div>
+                                                <div class="mt-3">
+                                                    <button class="btn btn-outline-primary btn-sm" onclick="refreshFiles()">
+                                                        <i class="fas fa-refresh me-2"></i>Обновить
+                                                    </button>
+                                                    <button class="btn btn-success btn-sm" onclick="sendFilesForAnalysis()" id="analyzeBtn" style="display: none;">
+                                                        <i class="fas fa-brain me-2"></i>Анализ
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Результаты анализа -->
+                                    <div class="col-12">
+                                        <div class="card" id="analysisResultsCard" style="display: none;">
+                                            <div class="card-body">
+                                                <h6 class="card-title"><i class="fas fa-brain me-2"></i>Результаты анализа</h6>
+                                                <div class="alert alert-success" role="alert">
+                                                    <i class="fas fa-check-circle me-2"></i>
+                                                    <span id="analysisMessage">Анализ завершен успешно!</span>
+                                                </div>
+                                                <div class="bg-light p-3 rounded">
+                                                    <pre id="analysisContent" style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif; margin: 0; color: #333; font-size: 14px; max-height: 300px; overflow-y: auto;"></pre>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Вкладка 4: AI-профиль -->
+                            <div class="tab-pane fade" id="ai-profile" role="tabpanel">
+                                <div class="row g-3">
+                                    <!-- AI-профиль -->
+                                    <div class="col-12">
+                                        <div class="card" id="aiProfileCard" style="display: none;">
+                                            <div class="card-body">
+                                                <h6 class="card-title"><i class="fas fa-robot me-2"></i>AI-профиль</h6>
+                                                <div class="alert alert-success" role="alert">
+                                                    <i class="fas fa-check-circle me-2"></i>
+                                                    Ваш AI-профиль готов! Ниже представлены персонализированные рекомендации по развитию.
+                                                </div>
+                                                <div class="bg-light p-3 rounded mb-3">
+                                                    <pre id="aiProfileContent" style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif; margin: 0; color: #333;"></pre>
+                                                </div>
+                                                <div class="mt-3">
+                                                    <button class="btn btn-primary" onclick="downloadProfile()">
+                                                        <i class="fas fa-download me-2"></i>Скачать профиль
+                                                    </button>
+                                                    <button class="btn btn-outline-primary" onclick="printProfile()">
+                                                        <i class="fas fa-print me-2"></i>Печать
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Гистограммы навыков -->
+                                    <div class="col-12">
+                                        <div class="card" id="skillsChartCard" style="display: none;">
+                                            <div class="card-body">
+                                                <h6 class="card-title"><i class="fas fa-chart-bar me-2"></i>Анализ навыков</h6>
+                                                <canvas id="skillsChart" width="400" height="200"></canvas>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verification Section (hidden by default) -->
+    <section id="verificationSection" class="features-section" style="display: none;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="feature-card">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-shield-alt fa-3x text-warning mb-3"></i>
+                            <h4>Подтверждение профиля</h4>
+                            <p class="text-muted">Для активации вашего профиля необходимо подтвердить его с помощью кода, отправленного на ваш email.</p>
+                        </div>
+                        <form id="verificationForm">
+                            <div class="mb-4">
+                                <label for="verificationCode" class="form-label">Код подтверждения</label>
+                                <input type="text" class="form-control" id="verificationCode" required placeholder="Введите 6-значный код" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                                <div class="form-text">Проверьте ваш email для получения кода подтверждения</div>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-warning btn-lg">
+                                    <i class="fas fa-check me-2"></i>Подтвердить профиль
+                                </button>
+                                <button type="button" class="btn btn-outline-evalyze" onclick="resendVerificationCode()">
+                                    <i class="fas fa-redo me-2"></i>Отправить код повторно
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-evalyze">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand">Evalyze</div>
+                    <p class="footer-description">
+                        Современная платформа для управления талантами и планирования 
+                        карьерного развития. Помогаем строить успешные карьеры в IT.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Платформа</h5>
+                    <a href="/" class="footer-link">Главная</a>
+                    <a href="/company" class="footer-link">Для компаний</a>
+                    <a href="/profile" class="footer-link">Для сотрудников</a>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-title">Поддержка</h5>
+                    <a href="#" class="footer-link">Помощь</a>
+                    <a href="#" class="footer-link">Документация</a>
+                    <a href="#" class="footer-link">API</a>
+                    <a href="#" class="footer-link">Статус системы</a>
+                </div>
+                
+                <div class="col-lg-4 col-md-12 mb-4">
+                    <h5 class="footer-title">Контакты</h5>
+                    <p class="footer-description">
+                        <i class="fas fa-envelope me-2"></i>info@evalyze.by<br>
+                        <i class="fas fa-phone me-2"></i>+375 (29) 123-45-67<br>
+                        <i class="fas fa-map-marker-alt me-2"></i>Минск, Беларусь
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Evalyze. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: var(--secondary-gray); border: 1px solid rgba(255,255,255,0.1);">
+                <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <h5 class="modal-title">Вход в Evalyze</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="loginEmail" required style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Пароль</label>
+                            <input type="password" class="form-control" id="loginPassword" required style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                        </div>
+                        <button type="submit" class="btn btn-primary-evalyze w-100">Войти</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: var(--secondary-gray); border: 1px solid rgba(255,255,255,0.1);">
+                <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <h5 class="modal-title">Регистрация в Evalyze</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label class="form-label">Тип пользователя</label>
+                            <select class="form-select" id="registerRole" required style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                                <option value="">Выберите тип</option>
+                                <option value="COMPANY">Компания</option>
+                                <option value="EMPLOYEE">Сотрудник</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="registerEmail" required style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Пароль</label>
+                            <input type="password" class="form-control" id="registerPassword" required style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Полное имя</label>
+                            <input type="text" class="form-control" id="registerFullName" required style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                        </div>
+                        <div class="mb-3" id="companyNameGroup" style="display: none;">
+                            <label class="form-label">Название компании</label>
+                            <input type="text" class="form-control" id="registerCompanyName" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                        </div>
+                        <button type="submit" class="btn btn-primary-evalyze w-100">Зарегистрироваться</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Upload Modal -->
+    <div class="modal fade" id="employeeUploadModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" style="background: var(--secondary-gray); border: 1px solid rgba(255,255,255,0.1);">
+                <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <h5 class="modal-title"><i class="fas fa-upload me-2"></i>Загрузка файлов для анализа</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-7">
+                            <h6 class="mb-3">Загрузите ваши файлы</h6>
+                            <p class="text-muted mb-4">Резюме, портфолио, сертификаты, проекты - все что покажет ваши навыки и опыт</p>
+                            
+                            <div class="mb-3">
+                                <label for="employeeFileInput" class="form-label">Выберите файлы</label>
+                                <input type="file" class="form-control" id="employeeFileInput" multiple accept="image/*,application/pdf,text/*,.doc,.docx" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                                <div class="form-text" style="color: rgba(255,255,255,0.7);">Максимум 50MB на файл. Поддерживаются: изображения, PDF, текстовые файлы, Word документы</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="employeeFileDescription" class="form-label">Описание (необязательно)</label>
+                                <textarea class="form-control" id="employeeFileDescription" rows="2" placeholder="Краткое описание ваших файлов" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;"></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="employeeFileTags" class="form-label">Теги (необязательно)</label>
+                                <input type="text" class="form-control" id="employeeFileTags" placeholder="Java, React, Python, DevOps" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                                <div class="form-text" style="color: rgba(255,255,255,0.7);">Разделяйте теги запятыми</div>
+                            </div>
+                            
+                            <button class="btn btn-success btn-lg w-100" onclick="employeeUploadAndAnalyze()">
+                                <i class="fas fa-bolt me-2"></i>Загрузить и проанализировать
+                            </button>
+                        </div>
+                        
+                        <div class="col-md-5">
+                            <div class="p-3 rounded" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                <h6 class="text-white mb-3"><i class="fas fa-brain me-2"></i>Что получите:</h6>
+                                <ul class="list-unstyled text-white mb-0">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Анализ резюме и портфолио</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Извлечение ключевых навыков</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Персональные рекомендации</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>AI-профиль</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>План карьерного роста</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Employee Upload Progress -->
+                            <div id="employeeUploadProgress" class="mt-3" style="display: none;">
+                                <div class="progress">
+                                    <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+                                </div>
+                                <div class="text-center mt-2">
+                                    <small class="text-muted" id="employeeUploadStatus">Подготовка к загрузке...</small>
+                                </div>
+                            </div>
+                            
+                            <!-- Employee Upload Results -->
+                            <div id="employeeUploadResults" class="mt-3" style="display: none;">
+                                <div class="alert alert-success" role="alert">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    <span id="employeeUploadMessage">Файлы успешно загружены!</span>
+                                </div>
+                                <div class="bg-light p-3 rounded" style="max-height: 200px; overflow-y: auto;">
+                                    <h6>Результаты анализа:</h6>
+                                    <pre id="employeeAnalysisContent" style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif; margin: 0; color: #333; font-size: 12px;"></pre>
+                                </div>
+                                <div class="mt-3">
+                                    <button class="btn btn-primary-evalyze w-100" onclick="window.location.reload()">
+                                        <i class="fas fa-refresh me-2"></i>Обновить страницу
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Roles Selection Modal -->
+    <div class="modal fade" id="jobRolesModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" style="background: var(--secondary-gray); border: 1px solid rgba(255,255,255,0.1);">
+                <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <h5 class="modal-title"><i class="fas fa-briefcase me-2"></i>Выберите роль</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="jobRolesList">
+                        <!-- Роли будут загружены динамически -->
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Загрузка...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <script src="/js/fileStorage.js"></script>
+    <script src="/js/evalyze.js"></script>
+    <script src="/js/profile.js"></script>
+    <script src="/js/fileUpload.js"></script>
+    <script>
+        function buildRoadmap() {
+            const webhookUrl = 'https://guglovskij.app.n8n.cloud/webhook/bbd2959f-bedc-43fc-a558-69c04fe7b4db';
+            const roadmapBtn = document.getElementById('roadmapBtnCareer');
+            const roadmapResultDiv = document.getElementById('roadmapResult');
+            const roadmapJsonOutput = document.getElementById('roadmapJsonOutput');
+
+            // Показываем состояние загрузки
+            const originalButtonText = roadmapBtn.innerHTML;
+            roadmapBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Построение...';
+            roadmapBtn.disabled = true;
+            roadmapResultDiv.style.display = 'none';
+
+            const profileData = {
+                email: document.getElementById('profileEmail').textContent,
+                selectedRole: document.getElementById('selectedRoleTitle').textContent
+            };
+
+            fetch(webhookUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(profileData)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Восстанавливаем кнопку
+                roadmapBtn.innerHTML = originalButtonText;
+                roadmapBtn.disabled = false;
+
+                const roadmapOutput = document.getElementById('roadmapOutput');
+                const roadmapResultDiv = document.getElementById('roadmapResult');
+
+                // Проверяем, что ответ - это массив и в нем есть данные
+                if (Array.isArray(data) && data.length > 0) {
+                    const planData = data[0]; // План находится в первом элементе массива
+                    
+                    let htmlOutput = `
+                        <div class="card shadow-sm border-light">
+                            <div class="card-header bg-transparent text-center border-0 pt-4">
+                                <h4 class="mb-0"><i class="fas fa-route me-2 text-primary"></i>Ваш План Развития</h4>
+                            </div>
+                            <div class="card-body px-4">
+                                <p class="lead text-center text-muted mb-4">${planData.summary || ''}</p>
+                                
+                                <div class="list-group list-group-flush">
+                    `;
+
+                    if (planData.development_plan && Array.isArray(planData.development_plan)) {
+                        planData.development_plan.forEach(plan => {
+                            htmlOutput += `
+                                <div class="list-group-item px-0 mb-3">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1"><i class="fas fa-bullseye me-2 text-info"></i>${plan.skill_to_develop}</h6>
+                                    </div>
+                                    <p class="mb-2 text-muted">${plan.message}</p>
+                            `;
+                            
+                            if (plan.recommended_path && plan.recommended_path.length > 0) {
+                                htmlOutput += `<ul class="list-unstyled mb-0">`;
+                                plan.recommended_path.forEach(path => {
+                                    htmlOutput += `
+                                        <li class="d-flex align-items-center p-2 rounded mb-2" style="background-color: #f8f9fa;">
+                                            <i class="fas fa-graduation-cap fa-fw me-3 text-success"></i>
+                                            <div>
+                                                <a href="${path.link}" target="_blank" class="fw-bold text-decoration-none">${path.title}</a>
+                                                <div>
+                                                    <span class="badge bg-primary bg-opacity-75 me-1">${path.type}</span>
+                                                    <span class="badge bg-info bg-opacity-75">Сложность: ${path.complexity}</span>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    `;
+                                });
+                                htmlOutput += `</ul>`;
+                            }
+                            htmlOutput += `</div>`;
+                        });
+                    } else {
+                        htmlOutput += '<div class="alert alert-info">План развития не содержит конкретных шагов.</div>';
+                    }
+
+                    htmlOutput += `
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    roadmapOutput.innerHTML = htmlOutput;
+                } else {
+                    roadmapOutput.innerHTML = '<div class="alert alert-warning">Получен пустой или некорректный ответ от сервера.</div>';
+                }
+
+                roadmapResultDiv.style.display = 'block';
+                roadmapResultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            })
+            .catch(error => {
+                console.error('Webhook error:', error);
+                // Отображаем ошибку
+                roadmapJsonOutput.textContent = `Ошибка: ${error.message}\n\nПожалуйста, попробуйте еще раз.`;
+                roadmapResultDiv.style.display = 'block';
+                
+                // Восстанавливаем кнопку
+                roadmapBtn.innerHTML = originalButtonText;
+                roadmapBtn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
