@@ -45,6 +45,12 @@ body {
     min-height: 100vh;
 }
 
+/* Fix for modal-induced layout shift */
+body.modal-open {
+    overflow: inherit;
+    padding-right: 0 !important;
+}
+
 /* Navigation */
 .navbar-evalyze {
     background: rgba(10, 10, 10, 0.95);

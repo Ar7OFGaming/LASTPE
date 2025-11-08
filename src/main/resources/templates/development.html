@@ -10,18 +10,48 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary-yellow: #FFD700;
+            --primary-black: #0A0A0A;
+            --secondary-gray: #1A1A1A;
+        }
+        html {
+            overflow-y: scroll; /* Prevent layout shift */
+        }
         body {
             background: #2a2a2a;
             color: white;
             font-family: 'Inter', sans-serif;
             margin: 0;
-            padding: 0;
+            padding: 2rem;
             min-height: 100vh;
+        }
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 4rem); /* Full height minus body padding */
+        }
+        .back-button-container {
+            margin-bottom: 2rem;
+        }
+        .btn-back {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-back:hover {
+            background: var(--primary-yellow);
+            color: var(--primary-black);
+            border-color: var(--primary-yellow);
         }
         .development-container {
             display: flex;
-            height: 100vh;
-            padding: 2rem;
+            flex-grow: 1; /* This makes the container take up remaining space */
             gap: 0;
         }
         .section {
@@ -41,72 +71,48 @@
             margin-bottom: 2rem;
         }
         .section-content {
-            flex: 1;
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
             align-items: center;
         }
-        .course-block {
-            width: 100%;
-            max-width: 500px;
-            height: 120px;
-            background: #ffdd2d;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-        }
-        .course-block:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        .course-block-content {
-            color: #000;
-            font-weight: 500;
-            text-align: center;
-            padding: 1rem;
-        }
-        .competencies-content {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 300px;
-        }
         .empty-state {
             color: rgba(255, 255, 255, 0.5);
             text-align: center;
+            padding-top: 4rem;
         }
     </style>
 </head>
 <body>
-    <div class="development-container">
-        <!-- Левая секция: Необходимый уровень компетенций -->
-        <div class="section section-left">
-            <h2 class="section-title">Необходимый уровень компетенций</h2>
-            <div class="section-content">
-                <div class="competencies-content" id="competenciesContent">
+    <div class="main-container">
+        <!-- Кнопка Назад -->
+        <div class="back-button-container">
+            <a href="/profile" class="btn-back">
+                <i class="fas fa-arrow-left me-2"></i>Назад в профиль
+            </a>
+        </div>
+
+        <!-- Основной контейнер -->
+        <div class="development-container">
+            <!-- Левая секция: Необходимый уровень компетенций -->
+            <div class="section section-left">
+                <h2 class="section-title">Необходимый уровень компетенций</h2>
+                <div class="section-content" id="competenciesContent">
                     <div class="empty-state">
                         <i class="fas fa-chart-bar fa-3x mb-3" style="opacity: 0.3;"></i>
                         <p>Компетенции будут отображаться здесь</p>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Правая секция: Предлагаемые курсы -->
-        <div class="section">
-            <h2 class="section-title">Предлагаемые курсы</h2>
-            <div class="section-content">
-                <div class="empty-state">
-                    <i class="fas fa-graduation-cap fa-3x mb-3" style="opacity: 0.3;"></i>
-                    <p>Загрузка рекомендуемых курсов...</p>
+            <!-- Правая секция: Предлагаемые курсы -->
+            <div class="section">
+                <h2 class="section-title">Предлагаемые курсы</h2>
+                <div class="section-content">
+                    <div class="empty-state">
+                        <i class="fas fa-graduation-cap fa-3x mb-3" style="opacity: 0.3;"></i>
+                        <p>Загрузка рекомендуемых курсов...</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -116,4 +122,3 @@
     <script src="/js/development.js"></script>
 </body>
 </html>
-
