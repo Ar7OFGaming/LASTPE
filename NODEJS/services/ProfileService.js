@@ -6,6 +6,15 @@ const User = require('../models/User');
 
 class ProfileService {
 
+  async getSnapshotsByUserId(userId) {
+    try {
+      return await profileRepository.getSnapshotsByUserId(userId);
+    } catch (error) {
+      console.error('Error getting snapshots in service:', error);
+      throw error;
+    }
+  }
+
   async findProfileByEmail(email) {
     try {
       let profile = await profileRepository.findByGmail(email);
@@ -18,19 +27,23 @@ class ProfileService {
 
       if (!profile) return null;
 
-      const user = await userRepository.findById(profile.userId);
+      let user = null;
+      if (profile.userId) {
+        user = await userRepository.findById(profile.userId);
+      }
+      
       const selectedRole = profile.role ? await jobRoleRepository.findById(profile.role) : null;
 
       return {
         userId: profile.userId,
         id_key: profile.id_key, // Pass id_key to client
         employeeEmail: user ? user.email : profile.gmail,
-        employeeName: user ? user.fullName : profile.gmail.split('@')[0],
+        employeeName: user ? user.fullName : (profile.gmail ? profile.gmail.split('@')[0] : 'Unknown User'),
         profileData: profile.profileData || {},
         status: profile.status,
         isVerified: true,
-        companyId: profile.companyId,
-        selectedRole: selectedRole ? selectedRole.toDto() : null
+        selectedRole: selectedRole ? selectedRole.toDto() : null,
+        courses: profile.courses // <<< THIS IS THE FIX
       };
     } catch (error) {
       console.error('Error in findProfileByEmail:', error);
@@ -66,23 +79,24 @@ class ProfileService {
   }
   
   async createEmployeeProfile(request) {
-    // This function should be used carefully to avoid creating duplicates
     const { employeeEmail, employeeName } = request;
     if (!employeeEmail) throw new Error('Employee email is required');
 
-    let profile = await profileRepository.findByGmail(employeeEmail);
-    if (profile) {
-      // Profile already exists, maybe update it? For now, just return it.
-      return { message: 'Profile already exists', userId: profile.userId };
-    }
-
-    let user = await userRepository.findByEmail(employeeEmail);
+    // 1. Найти пользователя. Если его нет - это ошибка.
+    const user = await userRepository.findByEmail(employeeEmail);
     if (!user) {
-      user = new User({ email: employeeEmail, fullName: employeeName || employeeEmail.split('@')[0] });
-      user = await userRepository.save(user);
+      // НЕ СОЗДАЕМ НОВОГО ПОЛЬЗОВАТЕЛЯ. Профиль можно создать только для существующего.
+      throw new Error('User with this email does not exist. Cannot create a profile.');
     }
 
-    profile = new Profile({ userId: user.id, gmail: employeeEmail });
+    // 2. Проверить, есть ли у пользователя уже профиль.
+    let profile = await profileRepository.findByUserId(user.id);
+    if (profile) {
+      return { message: 'Profile already exists for this user', userId: profile.userId };
+    }
+    
+    // 3. Если профиля нет - создать его.
+    profile = new Profile({ userId: user.id, idKey: user.id, gmail: user.email });
     const savedProfile = await profileRepository.save(profile);
 
     return {

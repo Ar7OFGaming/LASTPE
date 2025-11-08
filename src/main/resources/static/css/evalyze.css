@@ -25,6 +25,10 @@
     --border-yellow: rgba(255, 215, 0, 0.3);
 }
 
+html {
+    overflow-y: scroll;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -306,6 +310,31 @@ body {
     color: #FF6B6B !important;
 }
 
+/* Custom Tab Styles */
+.nav-tabs .nav-link {
+    color: var(--primary-yellow);
+    background-color: transparent;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link:hover,
+.nav-tabs .nav-link:focus {
+    border-color: var(--primary-yellow);
+    color: var(--accent-yellow);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--primary-black) !important;
+    background-color: var(--primary-yellow) !important;
+    border-color: var(--primary-yellow) !important;
+    font-weight: 600;
+}
+
+.nav-tabs {
+    border-bottom: 1px solid var(--border-dark);
+}
+
 /* Темные стили для таблиц */
 .table {
     color: var(--text-primary) !important;
@@ -425,39 +454,38 @@ body {
     margin-bottom: 4rem;
 }
 
-.feature-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-dark);
+.dashboard-card-modern {
+    min-height: 400px;
+    background: linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(42, 42, 42, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
-    padding: 3rem;
+    backdrop-filter: blur(20px);
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    height: 100%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     position: relative;
     overflow: hidden;
-    box-shadow: var(--shadow-md);
 }
 
-.feature-card::before {
+.dashboard-card-modern::before {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    bottom: 0;
-    background: var(--gradient-yellow);
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary-yellow), transparent);
     opacity: 0;
     transition: opacity 0.4s ease;
-    z-index: 0;
 }
 
-.feature-card:hover::before {
-    opacity: 0.1;
+.dashboard-card-modern:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 221, 45, 0.5);
+    box-shadow: 0 20px 60px rgba(255, 221, 45, 0.2);
 }
 
-.feature-card:hover {
-    transform: translateY(-10px);
-    border-color: var(--primary-yellow);
-    box-shadow: 0 20px 40px rgba(255, 221, 45, 0.2);
+.dashboard-card-modern:hover::before {
+    opacity: 1;
 }
 
 .feature-card > * {
@@ -468,7 +496,7 @@ body {
 .feature-icon {
     width: 70px;
     height: 70px;
-    background: var(--gradient-yellow);
+    background: var(--tertiary-gray);
     border-radius: 15px;
     display: flex;
     align-items: center;

@@ -50,7 +50,7 @@ class FileUploadManager {
             fileInput.classList.remove('drag-over');
             this.handleFileSelection(e.dataTransfer.files);
         });
-    }
+    }}
 
     handleFileSelection(files) {
         const fileList = Array.from(files);
@@ -221,7 +221,7 @@ class FileUploadManager {
         const maxFileSize = 50 * 1024 * 1024; // 50MB
         const allowedTypes = [
             'image/jpeg', 'image/png', 'image/gif', 'image/webp',
-            'application/pdf', 'text/plain', 'text/csv',
+            'application/pdf', 'text/plain', 'text/csv', 'application/json',
             'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
         ];
         
@@ -333,7 +333,7 @@ class FileUploadManager {
                 return;
             }
 
-            const response = await fetch('/api/files', {
+            const response = await fetch('/api/files/my-files', {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
@@ -344,7 +344,9 @@ class FileUploadManager {
                 this.uploadedFiles = files;
                 this.saveFilesToStorage();
                 this.displayFiles(files);
-                this.showMessage(`Загружено ${files.length} файлов с сервера`, 'success');
+                if (files.length > 0) {
+                    this.showMessage(`Загружено ${files.length} файлов с сервера`, 'success');
+                }
             } else {
                 console.error('Failed to load files from server');
                 // Показываем файлы из localStorage если сервер недоступен
@@ -366,6 +368,9 @@ class FileUploadManager {
     displayFiles(files) {
         const filesList = document.getElementById('uploadedFilesList');
         const filesSection = document.getElementById('uploadedFilesSection');
+        if (!filesList || !filesSection) {
+            return;
+        }
         const analyzeBtn = document.getElementById('analyzeBtn');
         
         if (files.length === 0) {
@@ -517,7 +522,7 @@ class FileUploadManager {
         const maxFileSize = 50 * 1024 * 1024; // 50MB
         const allowedTypes = [
             'image/jpeg', 'image/png', 'image/gif', 'image/webp',
-            'application/pdf', 'text/plain', 'text/csv',
+            'application/pdf', 'text/plain', 'text/csv', 'application/json',
             'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
         ];
         

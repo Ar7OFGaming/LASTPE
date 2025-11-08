@@ -10,325 +10,876 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="/css/evalyze.css" rel="stylesheet">
+    <style>
+        /* Премиум стили для страницы профиля */
+        .features-section {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .features-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 165, 0, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .features-section > .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .dashboard-card-modern {
+            min-height: 400px;
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(42, 42, 42, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dashboard-card-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-yellow), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .dashboard-card-modern:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 221, 45, 0.5);
+            box-shadow: 0 20px 60px rgba(255, 221, 45, 0.2);
+        }
+
+        .dashboard-card-modern.dashboard-card-actions {
+            min-height: unset;
+        }
+        
+        .dashboard-card-modern:hover::before {
+            opacity: 1;
+        }
+        
+        .card-header-modern {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+        
+        .card-header-modern::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 1.5rem;
+            right: 1.5rem;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 221, 45, 0.5), transparent);
+        }
+        
+        .card-title-modern {
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .card-title-modern::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, var(--primary-yellow), var(--accent-orange));
+            border-radius: 2px;
+        }
+        
+        .card-body-modern {
+            color: white;
+            padding: 2rem;
+        }
+        
+        .dashboard-select {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+            pointer-events: auto;
+        }
+        
+        .dashboard-select:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+            border-color: rgba(255, 221, 45, 0.4);
+        }
+        
+        .dashboard-select:focus {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.1) 100%);
+            border-color: var(--primary-yellow);
+            color: white;
+            box-shadow: 0 0 0 3px rgba(255, 221, 45, 0.2);
+            outline: none;
+        }
+        
+        .employee-info-header {
+            background: linear-gradient(135deg, rgba(255, 221, 45, 0.1) 0%, rgba(255, 165, 0, 0.05) 100%);
+            border: 1px solid rgba(255, 221, 45, 0.2);
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .employee-info-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 221, 45, 0.1) 0%, transparent 70%);
+            animation: pulse-glow 3s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+        
+        .employee-info-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #ffffff 0%, rgba(255, 221, 45, 0.9) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .chart-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .achievements-feed {
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        
+        .achievements-feed::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .achievements-feed::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .achievements-feed::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary-yellow), var(--accent-orange));
+            border-radius: 10px;
+        }
+        
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary-yellow), var(--accent-orange));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .achievement-item:hover {
+            transform: translateX(5px);
+            background: linear-gradient(135deg, rgba(255, 221, 45, 0.1) 0%, rgba(255, 165, 0, 0.05) 100%);
+            border-color: rgba(255, 221, 45, 0.3);
+            box-shadow: 0 4px 12px rgba(255, 221, 45, 0.15);
+        }
+        
+        .achievement-item:hover::before {
+            opacity: 1;
+        }
+        
+        .achievement-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255, 221, 45, 0.2) 0%, rgba(255, 165, 0, 0.15) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-yellow);
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(255, 221, 45, 0.2);
+        }
+        
+        .achievement-content {
+            flex: 1;
+        }
+        
+        .achievement-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+        
+        .achievement-date {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .action-buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .action-btn-premium {
+            background: linear-gradient(135deg, rgba(255, 221, 45, 0.9) 0%, rgba(255, 165, 0, 0.9) 100%);
+            border: 2px solid rgba(255, 221, 45, 0.5);
+            color: #000;
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 15px rgba(255, 221, 45, 0.3);
+        }
+        
+        .action-btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .action-btn-premium::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        
+        .action-btn-premium:hover {
+            transform: translateY(-4px) scale(1.03);
+            border-color: rgba(255, 221, 45, 1);
+            box-shadow: 0 12px 40px rgba(255, 221, 45, 0.5), 0 0 20px rgba(255, 221, 45, 0.3);
+            background: linear-gradient(135deg, rgba(255, 221, 45, 1) 0%, rgba(255, 165, 0, 1) 100%);
+            color: #000;
+        }
+        
+        .action-btn-premium:hover::before {
+            left: 100%;
+        }
+        
+        .action-btn-premium:active {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 6px 20px rgba(255, 221, 45, 0.4);
+        }
+        
+        .action-btn-premium:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .action-btn-premium i {
+            font-size: 1.3rem;
+            color: #000;
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .action-btn-premium:hover i {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        .action-btn-premium span {
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.3px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+            color: var(--primary-yellow);
+        }
+        
+        .empty-state p {
+            font-size: 1rem;
+            margin: 0;
+        }
+        
+        /* Upload Modal Styles */
+        .upload-modal-content {
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.98) 0%, rgba(42, 42, 42, 0.98) 100%);
+        }
+        
+        .upload-drop-area {
+            border: 2px dashed rgba(255, 221, 45, 0.3);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .upload-drop-area::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 221, 45, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .upload-drop-area:hover {
+            border-color: var(--primary-yellow);
+            background: linear-gradient(135deg, rgba(255, 221, 45, 0.1) 0%, rgba(255, 165, 0, 0.05) 100%);
+            transform: scale(1.02);
+        }
+        
+        .upload-drop-area:hover::before {
+            opacity: 1;
+        }
+        
+        .upload-drop-area.drag-over {
+            border-color: var(--primary-yellow);
+            background: linear-gradient(135deg, rgba(255, 221, 45, 0.15) 0%, rgba(255, 165, 0, 0.1) 100%);
+            transform: scale(1.05);
+        }
+        
+        .upload-icon-large {
+            font-size: 4.5rem;
+            color: var(--primary-yellow);
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 4px 12px rgba(255, 221, 45, 0.3));
+        }
+        
+        .upload-text-main {
+            font-size: 1.2rem;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .upload-text-secondary {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .upload-link {
+            color: var(--primary-yellow);
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid var(--primary-yellow);
+            transition: all 0.3s ease;
+        }
+        
+        .upload-link:hover {
+            color: var(--accent-yellow);
+            border-bottom-color: var(--accent-yellow);
+        }
+        
+        .upload-info-text {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .selected-file-info {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(255, 221, 45, 0.1) 0%, rgba(255, 165, 0, 0.05) 100%);
+            border: 1px solid rgba(255, 221, 45, 0.2);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .upload-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .upload-field {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 12px;
+            padding: 0.875rem 1.25rem;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-field::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .upload-field:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary-yellow);
+            color: white;
+            box-shadow: 0 0 0 3px rgba(255, 221, 45, 0.2);
+            outline: none;
+        }
+        
+        .btn-upload-analyze {
+            background: linear-gradient(135deg, var(--primary-yellow) 0%, var(--accent-orange) 100%);
+            color: #000;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(255, 221, 45, 0.3);
+        }
+        
+        .btn-upload-analyze::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .btn-upload-analyze:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 221, 45, 0.4);
+            color: #000;
+        }
+        
+        .btn-upload-analyze:hover::before {
+            left: 100%;
+        }
+        
+        .btn-upload-analyze i {
+            margin-right: 0.75rem;
+        }
+        
+        /* Анимации появления */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .dashboard-card-modern {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .dashboard-card-modern:nth-child(1) { animation-delay: 0.1s; }
+        .dashboard-card-modern:nth-child(2) { animation-delay: 0.2s; }
+        .dashboard-card-modern:nth-child(3) { animation-delay: 0.3s; }
+        .dashboard-card-modern:nth-child(4) { animation-delay: 0.4s; }
+        
+        /* Частицы на фоне */
+        .particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        
+        /* Дополнительные визуальные эффекты */
+        .glow-effect {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 221, 45, 0.15) 0%, transparent 70%);
+            filter: blur(60px);
+            animation: glow-pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        .glow-effect-1 {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .glow-effect-2 {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        @keyframes glow-pulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: scale(1.2);
+            }
+        }
+        
+        /* Плавающие элементы */
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border: 1px solid rgba(255, 221, 45, 0.1);
+            border-radius: 50%;
+            animation: float-shape 20s infinite ease-in-out;
+        }
+        
+        .floating-shape-1 {
+            width: 200px;
+            height: 200px;
+            top: 20%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .floating-shape-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+        
+        .floating-shape-3 {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float-shape {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0.2;
+            }
+            33% {
+                transform: translate(30px, -30px) rotate(120deg);
+                opacity: 0.4;
+            }
+            66% {
+                transform: translate(-20px, 20px) rotate(240deg);
+                opacity: 0.3;
+            }
+        }
+        
+        /* Улучшенные карточки с эффектом стекла */
+        .dashboard-card-modern::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+        
+        .dashboard-card-modern:hover::after {
+            opacity: 1;
+        }
+        
+        /* Анимированные границы */
+        .animated-border {
+            position: relative;
+        }
+        
+        .animated-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(45deg, var(--primary-yellow), var(--accent-orange), var(--primary-yellow));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            animation: border-rotate 3s linear infinite;
+        }
+        
+        .dashboard-card-modern:hover .animated-border::before {
+            opacity: 1;
+        }
+        
+        @keyframes border-rotate {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+        
+        /* Пульсирующие точки на карточках */
+        .pulse-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--primary-yellow);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-yellow);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        
+        .pulse-dot-1 {
+            top: 20px;
+            right: 20px;
+        }
+        
+        .pulse-dot-2 {
+            bottom: 20px;
+            left: 20px;
+            animation-delay: 1s;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+        
+        /* Улучшенные тени с цветом */
+        .dashboard-card-modern {
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                0 0 0 0 rgba(255, 221, 45, 0);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .dashboard-card-modern:hover {
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(255, 221, 45, 0.2),
+                0 0 80px rgba(255, 221, 45, 0.1);
+        }
+    </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar-evalyze">
-        <div class="container">
-            <div class="d-flex justify-content-between align-items-center w-100">
-                <a href="/" class="navbar-brand-evalyze">Evalyze</a>
-                
-                <div class="d-none d-lg-flex align-items-center gap-4">
-                    <a href="/" class="nav-link-evalyze">Главная</a>
-                    <a href="/company" class="nav-link-evalyze">Для компаний</a>
-                    <a href="/profile" class="nav-link-evalyze active">Для сотрудников</a>
-                </div>
-                
-                    <div class="d-flex gap-3" id="authButtons">
-                        <button class="btn btn-outline-evalyze" onclick="showLoginModal()">Войти</button>
-                        <button class="btn btn-primary-evalyze" onclick="showRegisterModal()">Начать</button>
-                    </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero-evalyze" style="min-height: 60vh;">
-        <div class="particles-bg" id="particles"></div>
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-7 hero-content">
-                    <h1 class="hero-title loading">
-                        Ваш <span class="highlight">AI-профиль</span>
-                    </h1>
-                    <p class="hero-subtitle loading">
-                        Получите персонализированные рекомендации по развитию карьеры, 
-                        основанные на данных, предоставленных вашей компанией
-                    </p>
-                </div>
-                <div class="col-lg-5 d-none d-lg-block">
-                    <div class="floating">
-                        <div class="hero-visual">
-                            <div class="visual-circle circle-1"></div>
-                            <div class="visual-circle circle-2"></div>
-                            <div class="visual-circle circle-3"></div>
-                            <div class="visual-center">
-                                <i class="fas fa-user-tie"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Profile Content Section -->
-    <section id="profileContent" class="features-section">
-        <div class="container">
-            
-            <!-- Компактный интерфейс с вкладками -->
-            <div class="row justify-content-center">
-                <div class="col-12 col-xl-10">
-                    <div class="feature-card">
-                        <!-- Заголовок профиля -->
-                        <div class="text-center mb-4">
-                            <div class="feature-icon mb-3">
-                                <i class="fas fa-user"></i>
+    <section id="profileContent" class="features-section" style="background: #2a2a2a; min-height: 100vh; padding: 2rem 0; position: relative;">
+        <!-- Canvas для частиц -->
+        <canvas id="particlesCanvas" class="particles-canvas"></canvas>
+        
+        <!-- Плавающие световые эффекты -->
+        <div class="glow-effect glow-effect-1"></div>
+        <div class="glow-effect glow-effect-2"></div>
+        
+        <!-- Плавающие формы -->
+        <div class="floating-shapes">
+            <div class="floating-shape floating-shape-1"></div>
+            <div class="floating-shape floating-shape-2"></div>
+            <div class="floating-shape floating-shape-3"></div>
+        </div>
+        
+        <div class="container-fluid" style="position: relative; z-index: 2;">
+            <div class="row g-4">
+                <!-- Левая колонка -->
+                <div class="col-lg-6 col-md-6">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <!-- Верхний левый: Динамика вашего развития -->
+                            <div class="card h-100 dashboard-card-modern" style="position: relative;">
+                                <div class="card-header-modern">
+                                    <h6 class="card-title-modern mb-0">Динамика вашего развития</h6>
+                                </div>
+                                <div class="card-body-modern">
+                                    <div class="employee-info-header">
+                                        <div class="d-flex justify-content-between align-items:center flex-wrap gap-3" style="position: relative; z-index: 2;">
+                                            <div class="employee-info-text" id="employeeInfo">
+                                                ФИО почта сотрудника
+                                            </div>
+                                            <select id="dateIntervalSelect" class="dashboard-select form-select" style="position: relative; z-index: 10;">
+                                                <option value="all">Все время</option>
+                                                <option value="week">Неделя</option>
+                                                <option value="month">Месяц</option>
+                                                <option value="3months">3 месяца</option>
+                                                <option value="6months">6 месяцев</option>
+                                                <option value="year">Год</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="chart-title">Динамика развития навыков</div>
+                                    <div style="position: relative; height: 280px;">
+                                        <canvas id="dynamicsChart"></canvas>
+                                    </div>
+                                </div>
                             </div>
-                            <h4 id="profileName">Загрузка...</h4>
-                            <p class="text-muted" id="profileEmail">Загрузка...</p>
-                            <span class="badge" id="verificationBadge">Загрузка...</span>
                         </div>
-
-                        <!-- Навигация по вкладкам -->
-                        <ul class="nav nav-tabs nav-fill mb-4" id="profileTabs" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview" type="button" role="tab">
-                                    <i class="fas fa-chart-line me-2"></i>Обзор
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="career-tab" data-bs-toggle="tab" data-bs-target="#career" type="button" role="tab">
-                                    <i class="fas fa-briefcase me-2"></i>Карьера
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="files-tab" data-bs-toggle="tab" data-bs-target="#files" type="button" role="tab">
-                                    <i class="fas fa-upload me-2"></i>Файлы
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="ai-profile-tab" data-bs-toggle="tab" data-bs-target="#ai-profile" type="button" role="tab">
-                                    <i class="fas fa-robot me-2"></i>AI-профиль
-                                </button>
-                            </li>
-                        </ul>
-
-                        <!-- Содержимое вкладок -->
-                        <div class="tab-content" id="profileTabsContent">
-                            <!-- Вкладка 1: Обзор -->
-                            <div class="tab-pane fade show active" id="overview" role="tabpanel">
-                                <div class="row g-3">
-                                    <!-- Быстрые действия -->
-                                    <div class="col-12">
-                                        <h6 class="mb-3"><i class="fas fa-bolt me-2"></i>Быстрые действия</h6>
-                                        <div class="d-grid gap-2 d-md-flex">
-                                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#employeeUploadModal">
-                                                <i class="fas fa-upload me-2"></i>Загрузить файлы
-                                            </button>
-                                            <button class="btn btn-info" onclick="showJobRolesModal()">
-                                                <i class="fas fa-briefcase me-2"></i>Выбрать роль
-                                            </button>
-                                            <button class="btn btn-success" id="buildProfileBtn" onclick="buildAIProfile()">
-                                                <i class="fas fa-robot me-2"></i>Создать AI-профиль
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    <!-- Текущая позиция -->
-                                    <div class="col-md-6">
-                                        <div class="card h-100">
-                                            <div class="card-body">
-                                                <h6 class="card-title"><i class="fas fa-briefcase me-2"></i>Текущая позиция</h6>
-                                                <p class="card-text">
-                                                    <strong>Должность:</strong><br>
-                                                    <span id="currentPosition">Не указано</span>
-                                                </p>
-                                                <p class="card-text">
-                                                    <strong>Навыки:</strong><br>
-                                                    <span id="currentSkills">Не указано</span>
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Выбранная роль -->
-                                    <div class="col-md-6">
-                                        <div class="card h-100" id="selectedRoleCard" style="display: none;">
-                                            <div class="card-body">
-                                                <h6 class="card-title"><i class="fas fa-star me-2"></i>Выбранная роль</h6>
-                                                <p class="card-text">
-                                                    <strong id="selectedRoleTitle">Не выбрана</strong><br>
-                                                    <small class="text-muted" id="selectedRoleDescription">Выберите роль из списка</small>
-                                                </p>
-                                                <div class="mt-2">
-                                                    <button class="btn btn-outline-primary btn-sm" onclick="showJobRolesModal()">
-                                                        <i class="fas fa-edit me-1"></i>Изменить
-                                                    </button>
-                                                    <button class="btn btn-success btn-sm" onclick="buildRoadmap()" id="roadmapBtn" style="display: none;">
-                                                        <i class="fas fa-route me-1"></i>Роад-мапа
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
+                        <div class="col-12">
+                            <!-- Нижний левый: Зона роста -->
+                            <div class="card h-100 dashboard-card-modern" style="position: relative;">
+                                <div class="card-header-modern">
+                                    <h6 class="card-title-modern mb-0 text-center">Зона роста</h6>
+                                </div>
+                                <div class="card-body-modern">
+                                    <div class="chart-title">Анализ компетенций</div>
+                                    <div style="position: relative; height: 280px;">
+                                        <canvas id="growthRadarChart"></canvas>
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
 
-                            <!-- Вкладка 2: Карьера -->
-                            <div class="tab-pane fade" id="career" role="tabpanel">
-                                <div class="row g-3">
-                                    <!-- Текущая позиция -->
-                                    <div class="col-md-6">
-                                        <div class="card h-100">
-                                            <div class="card-body">
-                                                <h6 class="card-title"><i class="fas fa-briefcase me-2"></i>Текущая позиция</h6>
-                                                <p class="card-text">
-                                                    <strong>Должность:</strong><br>
-                                                    <span id="currentPositionCareer">Не указано</span>
-                                                </p>
-                                                <p class="card-text">
-                                                    <strong>Навыки:</strong><br>
-                                                    <span id="currentSkillsCareer">Не указано</span>
-                                                </p>
-                                                <p class="card-text">
-                                                    <strong>Обязанности:</strong><br>
-                                                    <span id="currentResponsibilities">Не указано</span>
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Карьерные цели -->
-                                    <div class="col-md-6">
-                                        <div class="card h-100">
-                                            <div class="card-body">
-                                                <h6 class="card-title"><i class="fas fa-target me-2"></i>Карьерные цели</h6>
-                                                <p class="card-text">
-                                                    <strong>Желаемая позиция:</strong><br>
-                                                    <span id="desiredPosition">Не указано</span>
-                                                </p>
-                                                <p class="card-text">
-                                                    <strong>Необходимые навыки:</strong><br>
-                                                    <span id="desiredSkills">Не указано</span>
-                                                </p>
-                                                <p class="card-text">
-                                                    <strong>Цели:</strong><br>
-                                                    <span id="careerGoals">Не указано</span>
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Кнопка роад-мапы -->
-                                    <div class="col-12">
-                                        <div class="card">
-                                            <div class="card-body text-center">
-                                                <h6 class="card-title"><i class="fas fa-route me-2"></i>Построение роад-мапы курсов</h6>
-                                                <p class="card-text text-muted">Создайте персонализированную роад-мапу развития на основе выбранной роли</p>
-                                                <button class="btn btn-success btn-lg" onclick="buildRoadmap()" id="roadmapBtnCareer" style="display: inline-block !important; cursor: pointer !important; opacity: 1 !important;">
-                                                    <i class="fas fa-route me-2"></i>Построить роад-мапу курсов
-                                                </button>
-                                                <div id="roadmapCareerMessage" class="mt-2" style="display: none;">
-                                                    <small class="text-muted">Сначала выберите роль в разделе "Обзор"</small>
-                                                </div>
-                                                <div id="roadmapResult" class="mt-4" style="display: none;">
-                                                    <div id="roadmapOutput"></div>
-                                                </div>
-                                            </div>
-                                        </div>
+                <!-- Правая колонка -->
+                <div class="col-lg-6 col-md-6 d-flex flex-column">
+                    <!-- Верхний правый: Лента достижений (растягивается) -->
+                    <div class="flex-grow-1 mb-4">
+                        <div class="card h-100 dashboard-card-modern" style="position: relative;">
+                            <div class="card-header-modern">
+                                <h6 class="card-title-modern mb-0 text-center">Лента достижений</h6>
+                            </div>
+                            <div class="card-body-modern">
+                                <div class="achievements-feed" id="achievementsFeed">
+                                    <!-- Лента достижений пока пустая -->
+                                    <div class="empty-state">
+                                        <i class="fas fa-trophy"></i>
+                                        <p>Достижения будут отображаться здесь</p>
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
 
-                            <!-- Вкладка 3: Файлы -->
-                            <div class="tab-pane fade" id="files" role="tabpanel">
-                                <div class="row g-3">
-                                    <!-- Быстрая загрузка -->
-                                    <div class="col-12">
-                                        <div class="card">
-                                            <div class="card-body">
-                                                <h6 class="card-title"><i class="fas fa-bolt me-2"></i>Быстрая загрузка и анализ</h6>
-                                                <div class="mb-3">
-                                                    <label for="quickFileInput" class="form-label">Выберите файлы</label>
-                                                    <input type="file" class="form-control" id="quickFileInput" multiple accept="image/*,application/pdf,text/*,.doc,.docx">
-                                                    <div class="form-text">Резюме, портфолио, сертификаты, проекты</div>
-                                                </div>
-                                                <div class="mb-3">
-                                                    <label for="quickFileDescription" class="form-label">Описание (необязательно)</label>
-                                                    <textarea class="form-control" id="quickFileDescription" rows="2" placeholder="Краткое описание ваших файлов"></textarea>
-                                                </div>
-                                                <button class="btn btn-success" onclick="quickUploadAndAnalyze()">
-                                                    <i class="fas fa-bolt me-2"></i>Загрузить и проанализировать
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Загруженные файлы -->
-                                    <div class="col-12">
-                                        <div class="card" id="uploadedFilesCard" style="display: none;">
-                                            <div class="card-body">
-                                                <h6 class="card-title"><i class="fas fa-folder me-2"></i>Загруженные файлы</h6>
-                                                <div id="uploadedFilesList">
-                                                    <!-- Files will be loaded here -->
-                                                </div>
-                                                <div class="mt-3">
-                                                    <button class="btn btn-outline-primary btn-sm" onclick="refreshFiles()">
-                                                        <i class="fas fa-refresh me-2"></i>Обновить
-                                                    </button>
-                                                    <button class="btn btn-success btn-sm" onclick="sendFilesForAnalysis()" id="analyzeBtn" style="display: none;">
-                                                        <i class="fas fa-brain me-2"></i>Анализ
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Результаты анализа -->
-                                    <div class="col-12">
-                                        <div class="card" id="analysisResultsCard" style="display: none;">
-                                            <div class="card-body">
-                                                <h6 class="card-title"><i class="fas fa-brain me-2"></i>Результаты анализа</h6>
-                                                <div class="alert alert-success" role="alert">
-                                                    <i class="fas fa-check-circle me-2"></i>
-                                                    <span id="analysisMessage">Анализ завершен успешно!</span>
-                                                </div>
-                                                <div class="bg-light p-3 rounded">
-                                                    <pre id="analysisContent" style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif; margin: 0; color: #333; font-size: 14px; max-height: 300px; overflow-y: auto;"></pre>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Вкладка 4: AI-профиль -->
-                            <div class="tab-pane fade" id="ai-profile" role="tabpanel">
-                                <div class="row g-3">
-                                    <!-- AI-профиль -->
-                                    <div class="col-12">
-                                        <div class="card" id="aiProfileCard" style="display: none;">
-                                            <div class="card-body">
-                                                <h6 class="card-title"><i class="fas fa-robot me-2"></i>AI-профиль</h6>
-                                                <div class="alert alert-success" role="alert">
-                                                    <i class="fas fa-check-circle me-2"></i>
-                                                    Ваш AI-профиль готов! Ниже представлены персонализированные рекомендации по развитию.
-                                                </div>
-                                                <div class="bg-light p-3 rounded mb-3">
-                                                    <pre id="aiProfileContent" style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif; margin: 0; color: #333;"></pre>
-                                                </div>
-                                                <div class="mt-3">
-                                                    <button class="btn btn-primary" onclick="downloadProfile()">
-                                                        <i class="fas fa-download me-2"></i>Скачать профиль
-                                                    </button>
-                                                    <button class="btn btn-outline-primary" onclick="printProfile()">
-                                                        <i class="fas fa-print me-2"></i>Печать
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Гистограммы навыков -->
-                                    <div class="col-12">
-                                        <div class="card" id="skillsChartCard" style="display: none;">
-                                            <div class="card-body">
-                                                <h6 class="card-title"><i class="fas fa-chart-bar me-2"></i>Анализ навыков</h6>
-                                                <canvas id="skillsChart" width="400" height="200"></canvas>
-                                            </div>
-                                        </div>
-                                    </div>
+                    <!-- Нижний правый: Кнопки действий (не растягивается) -->
+                    <div>
+                        <div class="card dashboard-card-modern dashboard-card-actions" style="position: relative;">
+                            <div class="card-body-modern">
+                                <div class="action-buttons-container">
+                                    <button class="action-btn-premium" onclick="scanDigitalFootprint()">
+                                        <i class="fas fa-search"></i>
+                                        <span>Сканировать цифровой след</span>
+                                    </button>
+                                    <button class="action-btn-premium" onclick="goToDevelopment()">
+                                        <i class="fas fa-rocket"></i>
+                                        <span>Перейти в развитие</span>
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -369,55 +920,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="footer-evalyze">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 mb-4">
-                    <div class="footer-brand">Evalyze</div>
-                    <p class="footer-description">
-                        Современная платформа для управления талантами и планирования 
-                        карьерного развития. Помогаем строить успешные карьеры в IT.
-                    </p>
-                    <div class="social-links">
-                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-                
-                <div class="col-lg-2 col-md-6 mb-4">
-                    <h5 class="footer-title">Платформа</h5>
-                    <a href="/" class="footer-link">Главная</a>
-                    <a href="/company" class="footer-link">Для компаний</a>
-                    <a href="/profile" class="footer-link">Для сотрудников</a>
-                </div>
-                
-                <div class="col-lg-2 col-md-6 mb-4">
-                    <h5 class="footer-title">Поддержка</h5>
-                    <a href="#" class="footer-link">Помощь</a>
-                    <a href="#" class="footer-link">Документация</a>
-                    <a href="#" class="footer-link">API</a>
-                    <a href="#" class="footer-link">Статус системы</a>
-                </div>
-                
-                <div class="col-lg-4 col-md-12 mb-4">
-                    <h5 class="footer-title">Контакты</h5>
-                    <p class="footer-description">
-                        <i class="fas fa-envelope me-2"></i>info@evalyze.by<br>
-                        <i class="fas fa-phone me-2"></i>+375 (29) 123-45-67<br>
-                        <i class="fas fa-map-marker-alt me-2"></i>Минск, Беларусь
-                    </p>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2024 Evalyze. Все права защищены.</p>
-            </div>
-        </div>
-    </footer>
 
     <!-- Modals -->
     <div class="modal fade" id="loginModal" tabindex="-1">
@@ -487,77 +989,62 @@
     <!-- Employee Upload Modal -->
     <div class="modal fade" id="employeeUploadModal" tabindex="-1">
         <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content" style="background: var(--secondary-gray); border: 1px solid rgba(255,255,255,0.1);">
+            <div class="modal-content upload-modal-content" style="background: var(--secondary-gray); border: 1px solid rgba(255,255,255,0.1);">
                 <div class="modal-header" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
-                    <h5 class="modal-title"><i class="fas fa-upload me-2"></i>Загрузка файлов для анализа</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-7">
-                            <h6 class="mb-3">Загрузите ваши файлы</h6>
-                            <p class="text-muted mb-4">Резюме, портфолио, сертификаты, проекты - все что покажет ваши навыки и опыт</p>
-                            
-                            <div class="mb-3">
-                                <label for="employeeFileInput" class="form-label">Выберите файлы</label>
-                                <input type="file" class="form-control" id="employeeFileInput" multiple accept="image/*,application/pdf,text/*,.doc,.docx" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
-                                <div class="form-text" style="color: rgba(255,255,255,0.7);">Максимум 50MB на файл. Поддерживаются: изображения, PDF, текстовые файлы, Word документы</div>
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label for="employeeFileDescription" class="form-label">Описание (необязательно)</label>
-                                <textarea class="form-control" id="employeeFileDescription" rows="2" placeholder="Краткое описание ваших файлов" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;"></textarea>
-                            </div>
-                            
-                            <div class="mb-3">
-                                <label for="employeeFileTags" class="form-label">Теги (необязательно)</label>
-                                <input type="text" class="form-control" id="employeeFileTags" placeholder="Java, React, Python, DevOps" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
-                                <div class="form-text" style="color: rgba(255,255,255,0.7);">Разделяйте теги запятыми</div>
-                            </div>
-                            
-                            <button class="btn btn-success btn-lg w-100" onclick="employeeUploadAndAnalyze()">
-                                <i class="fas fa-bolt me-2"></i>Загрузить и проанализировать
-                            </button>
+                    <!-- Drag and Drop Area -->
+                    <div class="upload-drop-area" id="uploadDropArea">
+                        <input type="file" class="d-none" id="employeeFileInput" multiple accept="image/*,application/pdf,text/*,.doc,.docx">
+                        <div class="upload-icon-large">
+                            <i class="fas fa-cloud-upload-alt"></i>
                         </div>
-                        
-                        <div class="col-md-5">
-                            <div class="p-3 rounded" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                                <h6 class="text-white mb-3"><i class="fas fa-brain me-2"></i>Что получите:</h6>
-                                <ul class="list-unstyled text-white mb-0">
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Анализ резюме и портфолио</li>
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Извлечение ключевых навыков</li>
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Персональные рекомендации</li>
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>AI-профиль</li>
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>План карьерного роста</li>
-                                </ul>
-                            </div>
-                            
-                            <!-- Employee Upload Progress -->
-                            <div id="employeeUploadProgress" class="mt-3" style="display: none;">
-                                <div class="progress">
-                                    <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
-                                </div>
-                                <div class="text-center mt-2">
-                                    <small class="text-muted" id="employeeUploadStatus">Подготовка к загрузке...</small>
-                                </div>
-                            </div>
-                            
-                            <!-- Employee Upload Results -->
-                            <div id="employeeUploadResults" class="mt-3" style="display: none;">
-                                <div class="alert alert-success" role="alert">
-                                    <i class="fas fa-check-circle me-2"></i>
-                                    <span id="employeeUploadMessage">Файлы успешно загружены!</span>
-                                </div>
-                                <div class="bg-light p-3 rounded" style="max-height: 200px; overflow-y: auto;">
-                                    <h6>Результаты анализа:</h6>
-                                    <pre id="employeeAnalysisContent" style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif; margin: 0; color: #333; font-size: 12px;"></pre>
-                                </div>
-                                <div class="mt-3">
-                                    <button class="btn btn-primary-evalyze w-100" onclick="window.location.reload()">
-                                        <i class="fas fa-refresh me-2"></i>Обновить страницу
-                                    </button>
-                                </div>
-                            </div>
+                        <div class="upload-text-main">Перетащите файлы сюда</div>
+                        <div class="upload-text-secondary">
+                            или <span class="upload-link" onclick="document.getElementById('employeeFileInput').click()">выберите с устройства</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Supported Formats Info -->
+                    <div class="upload-info-text">
+                        Поддерживаются изображения, PDF, Word и текстовые файлы до 50 МБ
+                    </div>
+                    
+                    <!-- Selected File Info -->
+                    <div id="selectedFileInfo" class="selected-file-info" style="display: none;">
+                        <div class="text-white">Файл: <span id="selectedFileName"></span></div>
+                    </div>
+                    
+                    <!-- Description and Tags -->
+                    
+                    <!-- Upload Button -->
+                    <button class="btn btn-upload-analyze w-100" onclick="employeeUploadAndAnalyze()">
+                        <i class="fas fa-bolt"></i>Загрузить и проанализировать
+                    </button>
+                    
+                    <!-- Progress and Results (hidden by default) -->
+                    <div id="employeeUploadProgress" class="mt-4" style="display: none;">
+                        <div class="progress" style="height: 8px; border-radius: 4px; background: rgba(255,255,255,0.1);">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%; background: var(--primary-yellow);"></div>
+                        </div>
+                        <div class="text-center mt-2">
+                            <small class="text-muted" id="employeeUploadStatus">Подготовка к загрузке...</small>
+                        </div>
+                    </div>
+                    
+                    <div id="employeeUploadResults" class="mt-4" style="display: none;">
+                        <div class="alert alert-success" role="alert" style="background: rgba(40, 167, 69, 0.2); border: 1px solid rgba(40, 167, 69, 0.3); color: white;">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <span id="employeeUploadMessage">Файлы успешно загружены!</span>
+                        </div>
+                        <div class="bg-light p-3 rounded" style="max-height: 200px; overflow-y: auto; background: rgba(255,255,255,0.05) !important; border: 1px solid rgba(255,255,255,0.1);">
+                            <pre id="employeeAnalysisContent" style="white-space: pre-wrap; font-family: 'Segoe UI', sans-serif; margin: 0; color: white; font-size: 12px;"></pre>
+                        </div>
+                        <div class="mt-3">
+                            <button class="btn btn-primary-evalyze w-100" onclick="window.location.reload()">
+                                <i class="fas fa-refresh me-2"></i>Обновить страницу
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -594,6 +1081,68 @@
     <script src="/js/evalyze.js"></script>
     <script src="/js/profile.js"></script>
     <script src="/js/fileUpload.js"></script>
+    <script>
+        // Инициализация drag-and-drop для области загрузки
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadDropArea = document.getElementById('uploadDropArea');
+            const fileInput = document.getElementById('employeeFileInput');
+            const selectedFileInfo = document.getElementById('selectedFileInfo');
+            const selectedFileName = document.getElementById('selectedFileName');
+            
+            if (!uploadDropArea || !fileInput) return; 
+            
+            // Клик по области загрузки
+            uploadDropArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            // Drag and drop события
+            uploadDropArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadDropArea.classList.add('drag-over');
+            });
+            
+            uploadDropArea.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                uploadDropArea.classList.remove('drag-over');
+            });
+            
+            uploadDropArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadDropArea.classList.remove('drag-over');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    fileInput.files = files;
+                    handleFileSelection(files);
+                }
+            });
+            
+            // Обработка выбора файла через input
+            fileInput.addEventListener('change', (e) => {
+                const files = e.target.files;
+                if (files.length > 0) {
+                    handleFileSelection(files);
+                }
+            });
+            
+            function handleFileSelection(files) {
+                if (files.length > 0) {
+                    // Показываем информацию о первом файле
+                    const firstFile = files[0];
+                    selectedFileName.textContent = firstFile.name;
+                    selectedFileInfo.style.display = 'block';
+                    
+                    // Если файлов несколько, показываем количество
+                    if (files.length > 1) {
+                        selectedFileName.textContent = `${firstFile.name} и еще ${files.length - 1} файл(ов)`;
+                    }
+                } else {
+                    selectedFileInfo.style.display = 'none';
+                }
+            }
+        });
+    </script>
     <script>
         function buildRoadmap() {
             const webhookUrl = 'https://guglovskij.app.n8n.cloud/webhook/bbd2959f-bedc-43fc-a558-69c04fe7b4db';
@@ -640,10 +1189,10 @@
                     let htmlOutput = `
                         <div class="card shadow-sm border-light">
                             <div class="card-header bg-transparent text-center border-0 pt-4">
-                                <h4 class="mb-0"><i class="fas fa-route me-2 text-primary"></i>Ваш План Развития</h4>
+                                <h4 class="mb-0"><i class="fas fa-route me-2 text-primary"></i>Ваш план развития</h4>
                             </div>
                             <div class="card-body px-4">
-                                <p class="lead text-center text-muted mb-4">${planData.summary || ''}</p>
+                                <p class="lead text-center text-secondary mb-4">${planData.summary || ''}</p>
                                 
                                 <div class="list-group list-group-flush">
                     `;
@@ -706,6 +1255,203 @@
                 roadmapBtn.disabled = false;
             });
         }
+        
+        // Обработчики для кнопок
+        function scanDigitalFootprint() {
+            // Открываем модальное окно для загрузки файлов
+            const modal = new bootstrap.Modal(document.getElementById('employeeUploadModal'));
+            modal.show();
+        }
+        
+        function goToDevelopment() {
+            // Переход на страницу развития
+            window.location.href = '/development';
+        }
+
+        async function employeeUploadAndAnalyze() {
+            const webhookUrl = 'https://alexeykomar312.app.n8n.cloud/webhook/0d0a654b-772e-447a-9223-8b443f788175';
+            const fileInput = document.getElementById('employeeFileInput');
+            const files = fileInput.files;
+
+            if (files.length === 0) {
+                alert('Пожалуйста, выберите файлы для загрузки.');
+                return;
+            }
+
+            const progressDiv = document.getElementById('employeeUploadProgress');
+            const progressBar = progressDiv.querySelector('.progress-bar');
+            const statusText = document.getElementById('employeeUploadStatus');
+            const resultsDiv = document.getElementById('employeeUploadResults');
+            const messageSpan = document.getElementById('employeeUploadMessage');
+            const contentPre = document.getElementById('employeeAnalysisContent');
+
+            progressDiv.style.display = 'block';
+            statusText.textContent = `Подготовка к загрузке ${files.length} файлов...`;
+            progressBar.style.width = '10%';
+
+            try {
+                const formData = new FormData();
+                for (let i = 0; i < files.length; i++) {
+                    formData.append('file' + i, files[i]);
+                }
+
+                statusText.textContent = 'Загрузка файлов на сервер...';
+                progressBar.style.width = '50%';
+
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                statusText.textContent = 'Обработка ответа...';
+                progressBar.style.width = '90%';
+
+                if (!response.ok) {
+                    throw new Error(`Ошибка сервера: ${response.status} ${response.statusText}`);
+                }
+
+                const result = await response.json();
+
+                progressBar.style.width = '100%';
+                statusText.textContent = 'Анализ завершен!';
+                
+                resultsDiv.style.display = 'block';
+                messageSpan.textContent = 'Файлы успешно проанализированы!';
+                contentPre.textContent = JSON.stringify(result, null, 2);
+
+            } catch (error) {
+                console.error('Ошибка при загрузке и анализе:', error);
+                resultsDiv.style.display = 'block';
+                messageSpan.parentElement.classList.remove('alert-success');
+                messageSpan.parentElement.classList.add('alert-danger');
+                messageSpan.textContent = 'Произошла ошибка.';
+                contentPre.textContent = error.message;
+            }
+        }
+    </script>
+    <script>
+        // Продвинутая система частиц на Canvas
+        class ParticlesSystem {
+            constructor(canvas) {
+                this.canvas = canvas;
+                this.ctx = canvas.getContext('2d');
+                this.particles = [];
+                this.mouse = { x: 0, y: 0 };
+                this.particleCount = 80;
+                
+                this.init();
+            }
+            
+            init() {
+                this.resize();
+                this.createParticles();
+                this.animate();
+                
+                window.addEventListener('resize', () => this.resize());
+                window.addEventListener('mousemove', (e) => {
+                    this.mouse.x = e.clientX;
+                    this.mouse.y = e.clientY;
+                });
+            }
+            
+            resize() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+            }
+            
+            createParticles() {
+                this.particles = [];
+                for (let i = 0; i < this.particleCount; i++) {
+                    this.particles.push({
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height,
+                        radius: Math.random() * 2 + 1,
+                        speedX: (Math.random() - 0.5) * 0.5,
+                        speedY: (Math.random() - 0.5) * 0.5,
+                        opacity: Math.random() * 0.5 + 0.2,
+                        color: Math.random() > 0.5 ? 'rgba(255, 221, 45, ' : 'rgba(255, 165, 0, '
+                    });
+                }
+            }
+            
+            drawParticle(particle) {
+                this.ctx.beginPath();
+                this.ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                this.ctx.fillStyle = particle.color + particle.opacity + ')';
+                this.ctx.shadowBlur = 10;
+                this.ctx.shadowColor = particle.color + '1)';
+                this.ctx.fill();
+                this.ctx.shadowBlur = 0;
+            }
+            
+            drawConnection(p1, p2, distance) {
+                const opacity = (1 - distance / 150) * 0.3;
+                if (opacity > 0) {
+                    this.ctx.beginPath();
+                    this.ctx.moveTo(p1.x, p1.y);
+                    this.ctx.lineTo(p2.x, p2.y);
+                    this.ctx.strokeStyle = `rgba(255, 221, 45, ${opacity})`;
+                    this.ctx.lineWidth = 1;
+                    this.ctx.stroke();
+                }
+            }
+            
+            updateParticle(particle) {
+                particle.x += particle.speedX;
+                particle.y += particle.speedY;
+                
+                // Отталкивание от мыши
+                const dx = this.mouse.x - particle.x;
+                const dy = this.mouse.y - particle.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < 100) {
+                    const force = (100 - distance) / 100;
+                    particle.x -= (dx / distance) * force * 2;
+                    particle.y -= (dy / distance) * force * 2;
+                }
+                
+                // Границы
+                if (particle.x < 0 || particle.x > this.canvas.width) particle.speedX *= -1;
+                if (particle.y < 0 || particle.y > this.canvas.height) particle.speedY *= -1;
+                
+                particle.x = Math.max(0, Math.min(this.canvas.width, particle.x));
+                particle.y = Math.max(0, Math.min(this.canvas.height, particle.y));
+            }
+            
+            animate() {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // Обновляем и рисуем частицы
+                this.particles.forEach(particle => {
+                    this.updateParticle(particle);
+                    this.drawParticle(particle);
+                });
+                
+                // Рисуем соединения между близкими частицами
+                for (let i = 0; i < this.particles.length; i++) {
+                    for (let j = i + 1; j < this.particles.length; j++) {
+                        const dx = this.particles[i].x - this.particles[j].x;
+                        const dy = this.particles[i].y - this.particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 150) {
+                            this.drawConnection(this.particles[i], this.particles[j], distance);
+                        }
+                    }
+                }
+                
+                requestAnimationFrame(() => this.animate());
+            }
+        }
+        
+        // Инициализация частиц при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('particlesCanvas');
+            if (canvas) {
+                new ParticlesSystem(canvas);
+            }
+        });
     </script>
 </body>
 </html>

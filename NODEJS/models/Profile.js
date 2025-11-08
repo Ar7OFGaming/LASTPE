@@ -5,10 +5,10 @@ class Profile {
     this.userId = data.user_id || data.userId || null;
     this.idKey = data.id_key || data.idKey || null;
     this.profileData = data.profile_data || data.profileData || {};
-    this.companyId = data.company_id || data.companyId || null;
     this.role = data.role || null;
     this.gmail = data.gmail || null;
     this.lastUpdated = data.last_updated || data.lastUpdated || new Date().toISOString();
+    this.courses = data.courses || null; // Added courses field
   }
 
   // Convert to Supabase format
@@ -17,10 +17,10 @@ class Profile {
       user_id: this.userId,
       id_key: this.idKey,
       profile_data: this.profileData,
-      company_id: this.companyId,
       role: this.role,
       gmail: this.gmail,
-      last_updated: this.lastUpdated
+      last_updated: this.lastUpdated,
+      courses: this.courses // Added courses field
     };
   }
 
@@ -30,10 +30,10 @@ class Profile {
     profile.userId = data.user_id;
     profile.idKey = data.id_key;
     profile.profileData = data.profile_data;
-    profile.companyId = data.company_id;
     profile.role = data.role;
     profile.gmail = data.gmail;
     profile.lastUpdated = data.last_updated;
+    profile.courses = data.courses; // Added courses field
     return profile;
   }
 
@@ -82,19 +82,18 @@ class Profile {
   }
 
   // Convert to DTO
-  toDto() {
-    return {
-      userId: this.userId,
-      idKey: this.idKey,
-      profileData: this.profileData,
-      companyId: this.companyId,
-      role: this.role,
-      gmail: this.gmail,
-      lastUpdated: this.lastUpdated,
-      isVerified: this.isCompleted(),
-      aiProfileGenerated: false // For now, always false
-    };
-  }
-}
+    toDto() {
+      return {
+        userId: this.userId,
+        idKey: this.idKey,
+        profileData: this.profileData,
+        role: this.role,
+        gmail: this.gmail,
+        lastUpdated: this.lastUpdated,
+        courses: this.courses, // Added courses field
+        isVerified: this.isCompleted(),
+        aiProfileGenerated: false // For now, always false
+      };
+    }}
 
 module.exports = Profile;
